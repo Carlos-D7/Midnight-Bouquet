@@ -1,447 +1,730 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Midnight Bouquet</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05091d">
+<title>Tu flor de luna 🌙</title>
 
 <style>
-:root {
-  --gold: #d9b875;
-  --pink: #e99bb8;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ overflow:hidden;
+ background:#05091d;
+ color:white;
+ font-family:Georgia,serif;
 }
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: white;
-  background:
-    radial-gradient(ellipse at 50% 75%, #30202e 0%, transparent 48%),
-    linear-gradient(145deg, #08080d, #171019 65%, #08080d);
-  font-family: 'Montserrat', sans-serif;
-  overflow-x: hidden;
+canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
 }
 
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
+.welcome{
+ position:fixed;
+ inset:0;
+ z-index:5;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:28px;
+ background:radial-gradient(ellipse at center,
+ rgba(31,48,98,.35),rgba(3,7,25,.94));
+ transition:opacity 1.8s,visibility 1.8s;
 }
 
-.star {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #f4dba8;
-  box-shadow: 0 0 10px #e8c77e;
-  animation: twinkle 3s infinite ease-in-out;
+.welcome.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
 }
 
-@keyframes twinkle {
-  0%,100% { opacity: .15; transform: scale(.7); }
-  50% { opacity: 1; transform: scale(1.5); }
+.moon-icon{
+ font-size:45px;
+ margin-bottom:25px;
+ color:#e5e9ff;
+ filter:drop-shadow(0 0 20px #b7caff);
+ animation:float 4s ease-in-out infinite;
 }
 
-.intro {
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 28px;
-  text-align: center;
-  transition: opacity 1s, transform 1s;
+h1{
+ font-size:clamp(27px,7vw,39px);
+ font-weight:normal;
+ color:#f1e8dc;
+ margin:0 0 20px;
+ text-shadow:0 0 25px #9aafd9;
 }
 
-.intro.hide {
-  opacity: 0;
-  transform: translateY(-25px);
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
+.intro{
+ max-width:310px;
+ color:#c0cce9;
+ font-size:16px;
+ line-height:1.8;
+ margin-bottom:34px;
 }
 
-.intro-content {
-  position: relative;
-  z-index: 2;
-  max-width: 420px;
-  animation: appear 1.5s ease both;
+button{
+ border:1px solid rgba(222,229,255,.6);
+ background:rgba(174,190,230,.09);
+ color:#f3eddf;
+ border-radius:40px;
+ padding:15px 30px;
+ font-family:Georgia,serif;
+ font-size:16px;
+ letter-spacing:1px;
+ box-shadow:0 0 25px rgba(175,197,255,.17);
+ transition:.3s;
 }
 
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 10px;
-  margin-bottom: 26px;
+button:active{transform:scale(.96)}
+
+.signature{
+ position:fixed;
+ z-index:3;
+ bottom:6%;
+ left:0;
+ width:100%;
+ text-align:center;
+ opacity:0;
+ transform:translateY(15px);
+ transition:opacity 2s,transform 2s;
+ pointer-events:none;
 }
 
-h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(48px, 12vw, 72px);
-  font-weight: 400;
-  font-style: italic;
-  color: #f3d9e4;
-  margin: 0 0 16px;
+.signature.show{
+ opacity:1;
+ transform:translateY(0);
 }
 
-.intro p {
-  color: #d8c7cd;
-  font-size: 12px;
-  letter-spacing: 1px;
-  line-height: 2;
-  margin: 0 0 34px;
+.signature h2{
+ font-size:clamp(26px,6vw,35px);
+ font-weight:normal;
+ font-style:italic;
+ color:#f3e9d5;
+ margin:0 0 12px;
+ text-shadow:0 0 20px #b4c5ee;
 }
 
-button {
-  padding: 15px 30px;
-  border: 1px solid var(--gold);
-  border-radius: 2px;
-  background: linear-gradient(120deg, #d6b476, #f0d9a8);
-  color: #21151b;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: .3s;
+.signature p{
+ color:#c1cce4;
+ font-size:12px;
+ letter-spacing:1.2px;
+ margin:0;
 }
 
-button:hover {
-  box-shadow: 0 0 25px #d9b87555;
-}
-
-.bouquet-section {
-  min-height: 100svh;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 35px 15px 45px;
-  text-align: center;
-}
-
-.bouquet-section.show {
-  display: flex;
-  animation: appear 1.5s ease both;
-}
-
-.section-title {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin: 0 0 12px;
-}
-
-.dedication {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 48px;
-  font-style: italic;
-  font-weight: 400;
-  color: #f4d8e3;
-  margin: 0 0 12px;
-}
-
-.art {
-  width: min(100%, 470px);
-  overflow: visible;
-  filter: drop-shadow(0 20px 30px #0008);
-}
-
-.flower {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.show .flower {
-  animation: bloom 1.5s cubic-bezier(.2,.8,.2,1) forwards;
-}
-
-.show .flower:nth-of-type(1) { animation-delay: .4s; }
-.show .flower:nth-of-type(2) { animation-delay: .9s; }
-.show .flower:nth-of-type(3) { animation-delay: 1.4s; }
-.show .flower:nth-of-type(4) { animation-delay: 1.9s; }
-.show .flower:nth-of-type(5) { animation-delay: 2.4s; }
-.show .flower:nth-of-type(6) { animation-delay: 2.9s; }
-.show .flower:nth-of-type(7) { animation-delay: 3.4s; }
-
-@keyframes bloom {
-  from {
-    opacity: 0;
-    transform: scale(.2) translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.wrap {
-  opacity: 0;
-  transform-origin: center top;
-}
-
-.show .wrap {
-  animation: unfold 1.5s 1.1s ease forwards;
-}
-
-@keyframes unfold {
-  from { opacity: 0; transform: scaleY(.2); }
-  to { opacity: 1; transform: scaleY(1); }
-}
-
-.ribbon {
-  opacity: 0;
-}
-
-.show .ribbon {
-  animation: appear 1.2s 4.2s ease forwards;
-}
-
-.footer {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 19px;
-  color: #d5b985;
-  margin-top: 12px;
-  opacity: 0;
-}
-
-.show .footer {
-  animation: appear 1.5s 4.8s forwards;
-}
-
-@keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-delay: 0ms !important;
-  }
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars" id="stars"></div>
+<canvas id="sky"></canvas>
 
-<section class="intro" id="intro">
-  <div class="intro-content">
-    <div class="eyebrow">A little piece of magic</div>
-    <h1>Solo para ti</h1>
-    <p>Ábrelo si crees que te va a gustar</p>
-    <button onclick="openBouquet()">Abrir mi sorpresa ✨</button>
-  </div>
-</section>
+<div class="welcome" id="welcome">
+ <div class="moon-icon">☾</div>
+ <h1>Para la fantasma<br>come Quipitos</h1>
+ <p class="intro">
+ Hay pequeños detalles que merecen
+ tener su propia luz...
+ </p>
+ <button id="reveal">Ábreme 🌙</button>
+</div>
 
-<section class="bouquet-section" id="bouquet">
-  <div class="section-title">MIDNIGHT BOUQUET</div>
-  <h2 class="dedication">Solo para ti</h2>
-
-  <svg class="art" viewBox="0 0 420 440"
-       xmlns="http://www.w3.org/2000/svg">
-
-    <defs>
-      <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#302832"/>
-        <stop offset=".5" stop-color="#08080c"/>
-        <stop offset="1" stop-color="#302630"/>
-      </linearGradient>
-
-      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#f7e1aa"/>
-        <stop offset=".5" stop-color="#b68b45"/>
-        <stop offset="1" stop-color="#f2d49a"/>
-      </linearGradient>
-
-      <radialGradient id="pink">
-        <stop offset="0" stop-color="#ffd8e5"/>
-        <stop offset=".4" stop-color="#f1a5c1"/>
-        <stop offset=".8" stop-color="#d76f99"/>
-        <stop offset="1" stop-color="#913c65"/>
-      </radialGradient>
-
-      <radialGradient id="pinkLight">
-        <stop offset="0" stop-color="#fff0f4"/>
-        <stop offset=".55" stop-color="#f5bed0"/>
-        <stop offset="1" stop-color="#c65f8b"/>
-      </radialGradient>
-
-      <radialGradient id="white">
-        <stop offset="0" stop-color="#fffef8"/>
-        <stop offset=".65" stop-color="#f5eee5"/>
-        <stop offset="1" stop-color="#cdb9b5"/>
-      </radialGradient>
-
-      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#87976a"/>
-        <stop offset=".5" stop-color="#4e6848"/>
-        <stop offset="1" stop-color="#263d30"/>
-      </linearGradient>
-
-      <!-- Rose with layered petals -->
-      <symbol id="rose" viewBox="-60 -60 120 120">
-        <g fill="url(#pink)" stroke="#b95d80" stroke-width="1">
-          <ellipse cy="-25" rx="18" ry="31"/>
-          <ellipse cy="-25" rx="18" ry="31" transform="rotate(45)"/>
-          <ellipse cy="-25" rx="18" ry="31" transform="rotate(90)"/>
-          <ellipse cy="-25" rx="18" ry="31" transform="rotate(135)"/>
-          <ellipse cy="-25" rx="18" ry="31" transform="rotate(180)"/>
-          <ellipse cy="-25" rx="18" ry="31" transform="rotate(225)"/>
-          <ellipse cy="-25" rx="18" ry="31" transform="rotate(270)"/>
-          <ellipse cy="-25" rx="18" ry="31" transform="rotate(315)"/>
-        </g>
-        <g fill="url(#pinkLight)" stroke="#c66c91" stroke-width=".7">
-          <ellipse cy="-14" rx="13" ry="22"/>
-          <ellipse cy="-14" rx="13" ry="22" transform="rotate(60)"/>
-          <ellipse cy="-14" rx="13" ry="22" transform="rotate(120)"/>
-          <ellipse cy="-14" rx="13" ry="22" transform="rotate(180)"/>
-          <ellipse cy="-14" rx="13" ry="22" transform="rotate(240)"/>
-          <ellipse cy="-14" rx="13" ry="22" transform="rotate(300)"/>
-        </g>
-        <path d="M-8 0 Q-15 -13 0 -19 Q15 -13 8 0 Q0 12 -8 0"
-              fill="#b94f7b" stroke="#f2b5ca" stroke-width="1"/>
-        <path d="M-4 -2 Q-2 -10 5 -10" fill="none"
-              stroke="#f9d3df" stroke-width="2"/>
-      </symbol>
-
-      <!-- White lily with long curved petals -->
-      <symbol id="lily" viewBox="-70 -70 140 140">
-        <g fill="url(#white)" stroke="#d8c2b9" stroke-width="1.2">
-          <path d="M0 4 Q-22 -17 -27 -58 Q-4 -48 0 4"/>
-          <path d="M0 4 Q-22 -17 -27 -58 Q-4 -48 0 4" transform="rotate(60)"/>
-          <path d="M0 4 Q-22 -17 -27 -58 Q-4 -48 0 4" transform="rotate(120)"/>
-          <path d="M0 4 Q-22 -17 -27 -58 Q-4 -48 0 4" transform="rotate(180)"/>
-          <path d="M0 4 Q-22 -17 -27 -58 Q-4 -48 0 4" transform="rotate(240)"/>
-          <path d="M0 4 Q-22 -17 -27 -58 Q-4 -48 0 4" transform="rotate(300)"/>
-        </g>
-        <g fill="none" stroke="#d9a9a1" stroke-width="1">
-          <path d="M0 0 L-18 -45"/>
-          <path d="M0 0 L23 -39"/>
-          <path d="M0 0 L42 -8"/>
-        </g>
-        <g fill="#c28b42">
-          <ellipse cx="-18" cy="-45" rx="3" ry="5"/>
-          <ellipse cx="23" cy="-39" rx="3" ry="5"/>
-          <ellipse cx="42" cy="-8" rx="3" ry="5"/>
-        </g>
-        <circle r="5" fill="#d5a45d"/>
-      </symbol>
-    </defs>
-
-    <!-- Stems -->
-    <g fill="none" stroke="#465d40" stroke-width="5"
-       stroke-linecap="round">
-      <path d="M210 285 Q150 170 118 90"/>
-      <path d="M210 285 Q270 170 300 90"/>
-      <path d="M210 285 Q185 170 195 70"/>
-      <path d="M210 285 Q125 210 75 170"/>
-      <path d="M210 285 Q300 210 350 160"/>
-      <path d="M210 285 Q160 220 160 120"/>
-    </g>
-
-    <!-- Leaves -->
-    <g fill="url(#leaf)" stroke="#83946c" stroke-width="1">
-      <path d="M150 220 Q88 173 105 140 Q150 155 150 220"/>
-      <path d="M260 215 Q320 160 310 135 Q270 150 260 215"/>
-      <path d="M175 245 Q110 230 100 195 Q151 197 175 245"/>
-      <path d="M247 245 Q310 220 322 187 Q276 194 247 245"/>
-      <path d="M190 180 Q151 125 169 105 Q199 135 190 180"/>
-      <path d="M275 260 Q325 235 340 220 Q326 267 275 260"/>
-    </g>
-
-    <!-- Wrapping -->
-    <g class="wrap">
-      <path d="M85 225 L335 225 L275 400 L145 400 Z"
-            fill="url(#paper)" stroke="url(#gold)" stroke-width="2"/>
-      <path d="M85 225 L145 400 L205 315 Z"
-            fill="#25202a" stroke="url(#gold)" stroke-width="1"/>
-      <path d="M335 225 L275 400 L205 315 Z"
-            fill="#17131b" stroke="url(#gold)" stroke-width="1"/>
-      <path d="M85 225 L210 290 L335 225"
-            fill="none" stroke="url(#gold)" stroke-width="2"/>
-      <path d="M145 400 L210 315 L275 400"
-            fill="none" stroke="#b58a4d" stroke-width="1.5"/>
-      <path d="M112 235 L165 375" stroke="#8c754d"
-            stroke-width="1" opacity=".5"/>
-      <path d="M308 235 L255 375" stroke="#8c754d"
-            stroke-width="1" opacity=".5"/>
-    </g>
-
-    <!-- Flowers -->
-    <g class="flower">
-      <use href="#lily" x="55" y="40" width="125" height="125"/>
-    </g>
-    <g class="flower">
-      <use href="#rose" x="135" y="65" width="105" height="105"/>
-    </g>
-    <g class="flower">
-      <use href="#lily" x="235" y="35" width="125" height="125"/>
-    </g>
-    <g class="flower">
-      <use href="#rose" x="35" y="130" width="110" height="110"/>
-    </g>
-    <g class="flower">
-      <use href="#rose" x="150" y="125" width="120" height="120"/>
-    </g>
-    <g class="flower">
-      <use href="#rose" x="275" y="125" width="110" height="110"/>
-    </g>
-    <g class="flower">
-      <use href="#lily" x="145" y="15" width="110" height="110"/>
-    </g>
-
-    <!-- Pink bow, no lettering -->
-    <g class="ribbon">
-      <path d="M210 295 C165 250 135 270 155 300
-               C172 320 194 308 210 295"
-            fill="#df91ae" stroke="url(#gold)" stroke-width="2"/>
-      <path d="M210 295 C255 250 285 270 265 300
-               C248 320 226 308 210 295"
-            fill="#e9a6bd" stroke="url(#gold)" stroke-width="2"/>
-      <path d="M197 300 L184 345 L210 330 L224 345 L218 300"
-            fill="#ce799b" stroke="url(#gold)" stroke-width="1.5"/>
-      <ellipse cx="210" cy="296" rx="13" ry="10"
-               fill="#edb3c7" stroke="url(#gold)" stroke-width="2"/>
-      <path d="M155 300 Q170 285 190 295"
-            fill="none" stroke="#f7c9da" stroke-width="1.5"/>
-      <path d="M265 300 Q250 285 230 295"
-            fill="none" stroke="#f7c9da" stroke-width="1.5"/>
-    </g>
-  </svg>
-
-  <div class="footer">Un pequeño detalle hecho para ti🌙</div>
-</section>
+<div class="signature" id="signature">
+ <h2>Tu flor de luna</h2>
+ <p>Hecha de luz y magia digital para ti</p>
+</div>
 
 <script>
-const stars = document.getElementById('stars');
+const canvas=document.getElementById("sky");
+const ctx=canvas.getContext("2d");
 
-for (let i = 0; i < 55; i++) {
-  const star = document.createElement('span');
-  star.className = 'star';
-  star.style.left = Math.random() * 100 + '%';
-  star.style.top = Math.random() * 100 + '%';
-  star.style.animationDelay = Math.random() * 4 + 's';
-  stars.appendChild(star);
+let w,h,dpr=1;
+let time=0;
+let revealed=false;
+let bloom=0;
+let revealTime=0;
+
+function resize(){
+ dpr=Math.min(window.devicePixelRatio||1,2);
+ w=innerWidth;
+ h=innerHeight;
+ canvas.width=w*dpr;
+ canvas.height=h*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize",resize);
+resize();
+
+function smooth(a,b,x){
+ let v=Math.max(0,Math.min(1,(x-a)/(b-a)));
+ return v*v*(3-2*v);
 }
 
-function openBouquet() {
-  document.getElementById('intro').classList.add('hide');
-  document.getElementById('bouquet').classList.add('show');
+function glow(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);
+ g.addColorStop(1,"rgba(0,0,0,0)");
+ ctx.fillStyle=g;
+ ctx.beginPath();
+ ctx.arc(x,y,r,0,Math.PI*2);
+ ctx.fill();
 }
+
+const stars=Array.from({length:210},()=>({
+ x:Math.random(),
+ y:Math.random(),
+ r:Math.random()*1.3+.2,
+ phase:Math.random()*6.28
+}));
+
+const motes=Array.from({length:65},()=>({
+ x:Math.random(),
+ y:Math.random(),
+ speed:.00015+Math.random()*.00035,
+ phase:Math.random()*6.28,
+ size:.5+Math.random()*1.3
+}));
+
+const moths=Array.from({length:7},(_,i)=>({
+ angle:i*Math.PI*2/7,
+ speed:(i%2?1:-1)*(.002+Math.random()*.001),
+ size:.65+Math.random()*.35
+}));
+
+/* CIELO */
+
+function drawSky(){
+ const bg=ctx.createLinearGradient(0,0,w,h);
+ bg.addColorStop(0,"#03071a");
+ bg.addColorStop(.48,"#0b1738");
+ bg.addColorStop(1,"#070d25");
+
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,w,h);
+
+ glow(w*.5,h*.39,Math.min(w,h)*.75,
+ "rgba(58,83,163,.15)");
+
+ stars.forEach(s=>{
+  const a=.25+.7*(.5+.5*Math.sin(time*.025+s.phase));
+  ctx.fillStyle=`rgba(225,235,255,${a})`;
+  ctx.beginPath();
+  ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);
+  ctx.fill();
+ });
+
+ motes.forEach(p=>{
+  p.y-=p.speed;
+  if(p.y<-.02)p.y=1.02;
+
+  const x=p.x*w+Math.sin(time*.012+p.phase)*9;
+  const y=p.y*h;
+  const a=.35+.35*Math.sin(time*.03+p.phase);
+
+  glow(x,y,p.size*5,`rgba(190,214,255,${a*.3})`);
+  ctx.fillStyle=`rgba(225,237,255,${a})`;
+  ctx.beginPath();
+  ctx.arc(x,y,p.size,0,Math.PI*2);
+  ctx.fill();
+ });
+}
+
+/* LUNA DE PUNTOS */
+
+function drawMoon(x,y,r){
+ glow(x,y,r*1.45,"rgba(119,151,255,.2)");
+ glow(x,y,r*1.12,"rgba(176,192,255,.12)");
+
+ for(let row=-1;row<=1;row+=.035){
+  for(let col=-1;col<=1;col+=.035){
+   const dx=col*r;
+   const dy=row*r;
+   const dist=Math.sqrt(dx*dx+dy*dy);
+
+   if(dist>r)continue;
+
+   const texture=Math.sin(col*19+row*11)+
+    Math.cos(row*23-col*9);
+
+   const radius=.65+(texture+2)*.25;
+   const edge=1-dist/r;
+
+   ctx.fillStyle=`rgba(221,231,255,${.48+edge*.45})`;
+   ctx.beginPath();
+   ctx.arc(x+dx,y+dy,radius,0,Math.PI*2);
+   ctx.fill();
+  }
+ }
+
+ ctx.beginPath();
+ ctx.arc(x,y,r,0,Math.PI*2);
+ ctx.strokeStyle="rgba(218,230,255,.24)";
+ ctx.lineWidth=1;
+ ctx.stroke();
+}
+
+/* HOJAS */
+
+function leaf(x,y,angle,size,alpha=1){
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(angle);
+ ctx.globalAlpha=alpha;
+
+ ctx.beginPath();
+ ctx.moveTo(0,0);
+ ctx.bezierCurveTo(
+  size*.1,-size*.65,
+  size*.85,-size*.8,
+  size,-size*.25
+ );
+ ctx.bezierCurveTo(
+  size*.8,size*.12,
+  size*.2,size*.2,
+  0,0
+ );
+
+ const g=ctx.createLinearGradient(0,0,size,-size);
+ g.addColorStop(0,"#183d36");
+ g.addColorStop(1,"#638e78");
+
+ ctx.fillStyle=g;
+ ctx.fill();
+ ctx.strokeStyle="rgba(151,197,171,.65)";
+ ctx.lineWidth=1;
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.moveTo(0,0);
+ ctx.quadraticCurveTo(size*.5,-size*.2,size*.88,-size*.35);
+ ctx.strokeStyle="rgba(178,209,180,.55)";
+ ctx.lineWidth=.8;
+ ctx.stroke();
+
+ ctx.restore();
+}
+
+/* ENREDADERAS LATERALES */
+
+function vine(side){
+ const startX=side===-1?0:w;
+ const endX=side===-1?w*.31:w*.69;
+
+ ctx.beginPath();
+ ctx.moveTo(startX,h*.06);
+ ctx.bezierCurveTo(
+  startX-side*35,h*.28,
+  endX-side*40,h*.55,
+  endX,h*.78
+ );
+
+ ctx.strokeStyle="rgba(27,75,66,.95)";
+ ctx.lineWidth=3;
+ ctx.stroke();
+
+ for(let i=0;i<13;i++){
+  const u=i/12;
+  const x=startX+(endX-startX)*u+Math.sin(u*8)*12;
+  const y=h*(.08+u*.69);
+  const size=Math.min(w,h)*.07;
+
+  leaf(x,y,side===-1?-.8:Math.PI+.8,size);
+  if(i%2===0){
+   leaf(x+side*9,y+15,side===-1?1:-2,size*.78);
+  }
+ }
+}
+
+/* JARDÍN CIRCULAR */
+
+function drawGarden(progress){
+ const p=smooth(0,100,progress);
+ if(p<=0)return;
+
+ const cx=w/2;
+ const cy=h*.805;
+ const rx=Math.min(w*.39,Math.min(w,h)*.39);
+ const ry=Math.min(h*.065,Math.min(w,h)*.085);
+
+ ctx.save();
+ ctx.globalAlpha=p;
+
+ // Sombra debajo del jardín
+ glow(cx,cy,rx*1.4,"rgba(27,67,62,.28)");
+
+ // Aro exterior de enredaderas
+ ctx.beginPath();
+ ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);
+ ctx.strokeStyle="#173e36";
+ ctx.lineWidth=9;
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);
+ ctx.strokeStyle="rgba(111,166,139,.75)";
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ // Aro interior
+ ctx.beginPath();
+ ctx.ellipse(cx,cy,rx*.84,ry*.65,0,0,Math.PI*2);
+ ctx.strokeStyle="rgba(92,141,118,.55)";
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ // Textura de enredaderas
+ for(let i=0;i<50;i++){
+  const a=i*Math.PI*2/50;
+  const x=cx+Math.cos(a)*rx;
+  const y=cy+Math.sin(a)*ry;
+
+  const size=Math.min(w,h)*(.025+.012*Math.sin(i*2));
+
+  leaf(x,y,a+Math.PI/2,size,.9);
+ }
+
+ // Pequeñas flores del jardín
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI*2/12;
+  const x=cx+Math.cos(a)*rx*.94;
+  const y=cy+Math.sin(a)*ry*.94;
+
+  if(i%2===0){
+   glow(x,y,9,"rgba(215,227,191,.25)");
+   ctx.fillStyle="#cbd9c0";
+   ctx.beginPath();
+   ctx.arc(x,y,2.2,0,Math.PI*2);
+   ctx.fill();
+  }
+ }
+
+ // Raíces que se integran con el aro
+ ctx.strokeStyle="rgba(118,170,140,.8)";
+ ctx.lineWidth=2;
+
+ for(let side of [-1,1]){
+  ctx.beginPath();
+  ctx.moveTo(cx,cy-ry*.3);
+  ctx.quadraticCurveTo(
+   cx+side*rx*.13,cy-ry*.8,
+   cx+side*rx*.24,cy-ry*.35
+  );
+  ctx.stroke();
+ }
+
+ ctx.restore();
+}
+
+/* TALLO CONECTADO AL JARDÍN */
+
+function stem(x,y,R,progress){
+ const p=smooth(0,90,progress);
+ if(p<=0)return;
+
+ const endY=h*.805- Math.min(h*.065,Math.min(w,h)*.085)*.15;
+ const startY=y+R*.68;
+ const currentY=startY+(endY-startY)*p;
+
+ ctx.beginPath();
+ ctx.moveTo(x,y+R*.65);
+ ctx.bezierCurveTo(
+  x-12,y+R+35,
+  x+15,currentY-70,
+  x,currentY
+ );
+
+ ctx.strokeStyle="#24564a";
+ ctx.lineWidth=4;
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.moveTo(x-1,y+R*.65);
+ ctx.bezierCurveTo(
+  x-12,y+R+35,
+  x+15,currentY-70,
+  x,currentY
+ );
+
+ ctx.strokeStyle="rgba(151,198,166,.6)";
+ ctx.lineWidth=1;
+ ctx.stroke();
+
+ leaf(x,currentY*.76,-.8,Math.min(w,h)*.09,p);
+ leaf(x,currentY*.88,2.8,Math.min(w,h)*.08,p);
+}
+
+/* CAPULLO */
+
+function drawBud(x,y,R,open){
+ const height=R*(.9-open*.15);
+ const width=R*(.13+open*.2);
+
+ ctx.save();
+ ctx.translate(x,y);
+
+ ctx.beginPath();
+ ctx.moveTo(0,0);
+ ctx.bezierCurveTo(
+  -width,-height*.25,
+  -width*.8,-height*.85,
+  0,-height
+ );
+ ctx.bezierCurveTo(
+  width*.8,-height*.85,
+  width,-height*.25,
+  0,0
+ );
+
+ const g=ctx.createLinearGradient(-width,0,width,-height);
+ g.addColorStop(0,"#293954");
+ g.addColorStop(.5,"#aab9d4");
+ g.addColorStop(1,"#303d5d");
+
+ ctx.fillStyle=g;
+ ctx.shadowColor="#a9c5ff";
+ ctx.shadowBlur=18;
+ ctx.fill();
+
+ ctx.strokeStyle="rgba(238,243,255,.85)";
+ ctx.lineWidth=1.4;
+ ctx.stroke();
+
+ ctx.restore();
+}
+
+/* PÉTALOS LUMINOSOS */
+
+function drawPetalDots(x,y,R,angle,progress,index){
+ const open=smooth(.03,.95,progress);
+ if(open<=0)return;
+
+ const reach=R*open;
+ const width=R*.31*open;
+
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(angle);
+
+ for(let i=0;i<27;i++){
+  const u=.07+i*.034;
+  const half=Math.sin(Math.PI*u)*width;
+
+  for(let j=-9;j<=9;j++){
+   const v=j/9;
+   const px=u*reach;
+   const py=v*half;
+
+   const shimmer=.7+.3*Math.sin(
+    time*.035+i*.4+j*.7+index
+   );
+
+   const alpha=shimmer*(1-Math.abs(v)*.35);
+   const green=index%3===0;
+
+   ctx.fillStyle=green
+    ?`rgba(222,230,205,${alpha})`
+    :`rgba(225,233,255,${alpha})`;
+
+   ctx.beginPath();
+   ctx.arc(px,py,.8+shimmer*.55,0,Math.PI*2);
+   ctx.fill();
+  }
+ }
+
+ ctx.beginPath();
+ ctx.moveTo(0,0);
+ ctx.quadraticCurveTo(reach*.45,-width*.9,reach,0);
+ ctx.strokeStyle="rgba(222,235,255,.35)";
+ ctx.lineWidth=1;
+ ctx.stroke();
+
+ ctx.restore();
+}
+
+/* FLOR PRINCIPAL */
+
+function drawFlower(x,y,R,progress){
+ if(progress<=0)return;
+
+ const open=smooth(.1,.95,progress);
+
+ glow(x,y,R*2.2,"rgba(138,169,255,.13)");
+
+ for(let i=0;i<10;i++){
+  drawPetalDots(x,y,R*.96,i*Math.PI*2/10,open,i);
+ }
+
+ for(let i=0;i<8;i++){
+  drawPetalDots(x,y,R*.68,i*Math.PI*2/8+.18,open,i+10);
+ }
+
+ glow(x,y,40*open,"rgba(225,231,174,.28)");
+ glow(x,y,17*open,"rgba(255,239,178,.65)");
+
+ for(let i=0;i<34;i++){
+  const a=i*2.399;
+  const r=2+Math.sqrt(i)*2.1;
+
+  ctx.fillStyle=`rgba(255,242,184,${.45+.5*Math.sin(time*.05+i)})`;
+  ctx.beginPath();
+  ctx.arc(
+   x+Math.cos(a)*r,
+   y+Math.sin(a)*r,
+   1.2,0,Math.PI*2
+  );
+  ctx.fill();
+ }
+}
+
+/* POLILLAS */
+
+function moth(x,y,angle,size){
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(angle);
+ ctx.scale(size,size);
+
+ const flap=Math.sin(time*.17+x)*.48;
+
+ for(const side of [-1,1]){
+  ctx.save();
+  ctx.scale(side,1);
+  ctx.rotate(flap);
+
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.bezierCurveTo(9,-9,15,-28,29,-25);
+  ctx.bezierCurveTo(34,-15,23,-4,0,0);
+  ctx.fillStyle="rgba(205,224,205,.62)";
+  ctx.fill();
+  ctx.strokeStyle="rgba(226,244,226,.9)";
+  ctx.lineWidth=1;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(0,2);
+  ctx.bezierCurveTo(9,7,16,18,10,25);
+  ctx.bezierCurveTo(1,27,-5,12,0,2);
+  ctx.fillStyle="rgba(169,198,192,.5)";
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.restore();
+ }
+
+ ctx.beginPath();
+ ctx.ellipse(0,0,2,9,0,0,Math.PI*2);
+ ctx.fillStyle="#d8dfc9";
+ ctx.fill();
+
+ ctx.restore();
+}
+
+/* FLORES PEQUEÑAS */
+
+function tinyFlower(x,y,R,progress){
+ const a=smooth(.55,.95,progress);
+ if(a<=0)return;
+
+ ctx.save();
+ ctx.globalAlpha=a;
+
+ glow(x,y,R*2,"rgba(174,193,255,.17)");
+
+ for(let i=0;i<9;i++){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(i*Math.PI*2/9);
+
+  ctx.beginPath();
+  ctx.ellipse(0,-R*.55,R*.22,R*.62,0,0,Math.PI*2);
+  ctx.fillStyle="rgba(190,201,238,.72)";
+  ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.7)";
+  ctx.stroke();
+
+  ctx.restore();
+ }
+
+ glow(x,y,R*.35,"rgba(255,238,167,.8)");
+ ctx.restore();
+}
+
+/* ANIMACIÓN */
+
+function draw(){
+ ctx.clearRect(0,0,w,h);
+
+ drawSky();
+
+ const cx=w/2;
+ const cy=h*.34;
+ const R=Math.min(w,h)*.24;
+ const moonR=Math.min(w,h)*.34;
+
+ drawMoon(cx,cy,moonR);
+
+ vine(-1);
+ vine(1);
+
+ if(revealed){
+  const elapsed=time-revealTime;
+
+  bloom=smooth(35,240,elapsed);
+
+  drawGarden(elapsed);
+  stem(cx,cy,R,smooth(0,90,elapsed)*100);
+
+  if(bloom<.12){
+   drawBud(cx,cy,R,bloom);
+  }else{
+   drawFlower(cx,cy,R,bloom);
+  }
+
+  if(elapsed>160){
+   tinyFlower(cx-R*1.12,cy+R*.62,R*.19,bloom);
+   tinyFlower(cx+R*1.15,cy+R*.45,R*.16,bloom);
+  }
+
+  moths.forEach((m,i)=>{
+   m.angle+=m.speed;
+
+   const orbit=R*(1.5+Math.sin(time*.012+i)*.12);
+   const px=cx+Math.cos(m.angle)*orbit;
+   const py=cy+Math.sin(m.angle)*orbit*.75;
+
+   moth(px,py,m.angle+Math.PI/2,m.size);
+  });
+ }
+
+ time++;
+ requestAnimationFrame(draw);
+}
+
+document.getElementById("reveal").addEventListener("click",()=>{
+ if(revealed)return;
+
+ revealed=true;
+ revealTime=time;
+
+ document.getElementById("welcome").classList.add("hide");
+
+ setTimeout(()=>{
+  document.getElementById("signature").classList.add("show");
+ },6500);
+});
+
+draw();
 </script>
-
 </body>
 </html>
